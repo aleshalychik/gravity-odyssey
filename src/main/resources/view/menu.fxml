@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Ellipse?>
+
+<VBox alignment="CENTER" spacing="14" xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gravity.controller.MenuController">
+    <padding><Insets top="30" right="30" bottom="30" left="30"/></padding>
+
+    <StackPane fx:id="logoPane" prefHeight="96" prefWidth="96">
+        <Circle radius="28" fill="#38bdf8"/>
+        <Ellipse radiusX="46" radiusY="13" fill="TRANSPARENT" stroke="#facc15" strokeWidth="3" rotate="-22"/>
+    </StackPane>
+
+    <Label text="ГРАВИТАЦИОННАЯ ОДИССЕЯ" styleClass="title-label"/>
+    <Label text="2D-симулятор орбитальной физики и космических миссий" styleClass="subtitle-label"/>
+    <Label fx:id="playerStatusLabel" text="Пилот не выбран" style="-fx-text-fill: #facc15; -fx-font-weight: bold;"/>
+
+    <VBox alignment="CENTER" spacing="10" maxWidth="280" styleClass="card">
+        <Button fx:id="playBtn" text="▶ Играть" maxWidth="Infinity" styleClass="primary-btn" onAction="#onPlay"/>
+        <Button fx:id="profileBtn" text="👤 Профиль и Улучшения" maxWidth="Infinity" onAction="#onProfile"/>
+        <Button fx:id="statsBtn" text="📊 Статистика и Рекорды" maxWidth="Infinity" onAction="#onStats"/>
+        <Button fx:id="settingsBtn" text="⚙ Настройки и О программе" maxWidth="Infinity" onAction="#onSettings"/>
+        <Button fx:id="exitBtn" text="🚪 Выход" maxWidth="Infinity" styleClass="danger-btn" onAction="#onExit"/>
+    </VBox>
+</VBox>

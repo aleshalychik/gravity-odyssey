@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane fx:id="rootPane" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.gravity.controller.SettingsController">
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+    <top>
+        <HBox spacing="12" alignment="CENTER_LEFT" style="-fx-padding: 0 0 14 0;">
+            <Button fx:id="backBtn" text="← Назад" onAction="#onBack"/>
+            <Label text="Настройки и О программе" styleClass="title-label"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="16" maxWidth="540">
+            <VBox spacing="12" styleClass="card">
+                <Label text="Персонализация (сохраняется в SQLite)" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <Label text="Тема оформления:"/>
+                    <ComboBox fx:id="themeBox" prefWidth="200"/>
+                </HBox>
+                <CheckBox fx:id="animCheck" text="Включить плавные анимации интерфейса"/>
+                <Button fx:id="saveBtn" text="💾 Сохранить (Ctrl+S)" styleClass="primary-btn" onAction="#onSave"/>
+            </VBox>
+
+            <VBox spacing="8" styleClass="card">
+                <Label text="О программе" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                <Label text="Гравитационная Одиссея v1.0 · JavaFX 17 + Maven + SQLite" style="-fx-text-fill: #38bdf8;"/>
+                <Label wrapText="true" text="Управление в игре: потяните мышкой для запуска зонда/тела. Пробел — пауза, R — рестарт уровня, Esc — выход в меню."/>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

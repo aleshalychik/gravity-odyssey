@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane fx:id="rootPane" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.gravity.controller.GameController">
+    <top>
+        <HBox spacing="8" alignment="CENTER_LEFT" style="-fx-padding: 10 14; -fx-background-color: #131b33;">
+            <Button fx:id="backBtn" text="← Меню" onAction="#onBack"/>
+            <ComboBox fx:id="levelBox" prefWidth="185" onAction="#onLevelOrDiffChanged"/>
+            <ComboBox fx:id="diffBox" prefWidth="115" onAction="#onLevelOrDiffChanged"/>
+            <ToggleButton fx:id="pauseBtn" text="⏸ Пауза" onAction="#onTogglePause"/>
+            <Button fx:id="restartBtn" text="↻ Рестарт" onAction="#onRestart"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="statusLabel" text="Кредиты: 0" style="-fx-text-fill: #facc15; -fx-font-weight: bold;"/>
+        </HBox>
+    </top>
+
+    <center>
+        <StackPane style="-fx-background-color: #060812;">
+            <Canvas fx:id="canvas" width="640" height="480"/>
+        </StackPane>
+    </center>
+
+    <right>
+        <VBox spacing="9" prefWidth="245" styleClass="card">
+            <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+            <Label text="Инструменты запуска" style="-fx-font-weight: bold; -fx-text-fill: #38bdf8;"/>
+
+            <GridPane hgap="6" vgap="6">
+                <ToggleButton fx:id="tPlanet" text="Планета" maxWidth="Infinity" GridPane.columnIndex="0" GridPane.rowIndex="0" GridPane.hgrow="ALWAYS" onAction="#onToolSelected"/>
+                <ToggleButton fx:id="tStar" text="Звезда" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="0" GridPane.hgrow="ALWAYS" onAction="#onToolSelected"/>
+                <ToggleButton fx:id="tBH" text="Ч.Дыра" maxWidth="Infinity" GridPane.columnIndex="0" GridPane.rowIndex="1" GridPane.hgrow="ALWAYS" onAction="#onToolSelected"/>
+                <ToggleButton fx:id="tAnti" text="Антиграв" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1" GridPane.hgrow="ALWAYS" onAction="#onToolSelected"/>
+            </GridPane>
+
+            <Label fx:id="massLabel" text="Масса объекта: 120"/>
+            <Slider fx:id="massSlider" min="20" max="3000" value="120"/>
+            <ColorPicker fx:id="colorPicker" maxWidth="Infinity"/>
+
+            <CheckBox fx:id="gridCheck" text="Сетка пространства-времени" selected="true"/>
+            <CheckBox fx:id="mergeCheck" text="Слияние при ударе" selected="true" onAction="#onMergeToggle"/>
+            <CheckBox fx:id="trailCheck" text="Шлейфы орбит" selected="true"/>
+
+            <Separator/>
+            <Label text="Задача миссии:" style="-fx-font-weight: bold; -fx-text-fill: #facc15;"/>
+            <Label fx:id="missionInfoLabel" wrapText="true" text="..."/>
+            <Label fx:id="upgradeInfoLabel" wrapText="true" style="-fx-font-size: 11px; -fx-text-fill: #94a3b8;"/>
+        </VBox>
+    </right>
+</BorderPane>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.gravity.controller.StatsController">
+    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+    <top>
+        <VBox spacing="10" style="-fx-padding: 0 0 10 0;">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Button fx:id="backBtn" text="← Назад" onAction="#onBack"/>
+                <Label text="Статистика и Таблица рекордов" styleClass="title-label"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="summaryLabel" text="Всего партий: 0" style="-fx-text-fill: #facc15;"/>
+            </HBox>
+
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <TextField fx:id="searchField" promptText="Поиск по пилоту или уровню (LIKE)..." prefWidth="250" onAction="#onSearch"/>
+                <ComboBox fx:id="sortBox" prefWidth="190" onAction="#onSearch"/>
+                <Button fx:id="searchBtn" text="🔍 Найти" onAction="#onSearch"/>
+                <Button fx:id="deleteBtn" text="🗑 Удалить запись" styleClass="danger-btn" onAction="#onDelete"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="exportBtn" text="📥 Экспорт CSV (Task)" styleClass="primary-btn" onAction="#onExportCsv"/>
+                <ProgressBar fx:id="exportProgress" prefWidth="90" visible="false"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="12">
+            <TableView fx:id="runsTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colPlayer" text="Пилот" prefWidth="110"/>
+                    <TableColumn fx:id="colLevel" text="Уровень" prefWidth="165"/>
+                    <TableColumn fx:id="colDiff" text="Сложность" prefWidth="95"/>
+                    <TableColumn fx:id="colScore" text="Счёт" prefWidth="75"/>
+                    <TableColumn fx:id="colWon" text="Итог" prefWidth="90"/>
+                    <TableColumn fx:id="colShots" text="Выстрелы" prefWidth="75"/>
+                    <TableColumn fx:id="colDuration" text="Время (с)" prefWidth="75"/>
+                    <TableColumn fx:id="colDate" text="Дата" prefWidth="130"/>
+                </columns>
+            </TableView>
+
+            <VBox styleClass="card" prefHeight="210">
+                <BarChart fx:id="statsChart" animated="false" title="Рекорды и средний счёт по уровням (SQL GROUP BY)">
+                    <xAxis><CategoryAxis label="Уровень"/></xAxis>
+                    <yAxis><NumberAxis label="Очки"/></yAxis>
+                </BarChart>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>
