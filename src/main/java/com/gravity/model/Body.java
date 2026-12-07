@@ -1,3 +1,4 @@
+//модель космического объекта координаты, скорость, масса//
 package com.gravity.model;
 
 import java.util.ArrayDeque;
