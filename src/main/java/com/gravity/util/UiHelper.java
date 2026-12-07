@@ -1,3 +1,4 @@
+//всплывающие окна и 3 анимации//
 package com.gravity.util;
 
 import javafx.animation.*;
