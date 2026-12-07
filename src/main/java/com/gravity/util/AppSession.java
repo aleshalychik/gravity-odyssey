@@ -1,3 +1,4 @@
+//хранит кто залогинен, какая тема и идет ли игра//
 package com.gravity.util;
 
 import com.gravity.model.Player;
