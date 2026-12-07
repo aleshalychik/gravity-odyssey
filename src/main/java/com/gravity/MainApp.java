@@ -1,3 +1,4 @@
+//точка входа, загрузка БД, стилей, иконки, эскейп//
 package com.gravity;
 
 import com.gravity.repository.Database;
