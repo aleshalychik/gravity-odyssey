@@ -1,3 +1,4 @@
+//создание, чтение, обновление и удаление профилей//
 package com.gravity.repository;
 
 import com.gravity.model.Player;
