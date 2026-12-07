@@ -1,3 +1,4 @@
+//переключает поведение удара, слияние и отскок//
 package com.gravity.model;
 
 import java.util.List;
