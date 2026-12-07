@@ -1,3 +1,4 @@
+//сохранение партий, поиск, сортировка и статистика//
 package com.gravity.repository;
 
 import com.gravity.model.GameRun;
