@@ -1,3 +1,4 @@
+//переключает 5 экранов внутри одного окна с анимацией//
 package com.gravity.util;
 
 import javafx.animation.FadeTransition;
