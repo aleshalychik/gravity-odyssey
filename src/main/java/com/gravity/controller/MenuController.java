@@ -1,3 +1,4 @@
+//связывают кнопки из fxml с моделью и базой данных//
 package com.gravity.controller;
 
 import com.gravity.model.Player;
