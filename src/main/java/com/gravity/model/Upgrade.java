@@ -1,3 +1,4 @@
+//хранение данных из БД//
 package com.gravity.model;
 
 public record Upgrade(
