@@ -1,3 +1,4 @@
+//вся физика гравитации, логика 3 миссий, сетка пространства и тд//
 package com.gravity.model;
 
 import java.util.*;
