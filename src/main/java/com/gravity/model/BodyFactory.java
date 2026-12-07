@@ -1,3 +1,4 @@
+//создает объекты нужного типа с готовыми параметрами//
 package com.gravity.model;
 
 public class BodyFactory {
